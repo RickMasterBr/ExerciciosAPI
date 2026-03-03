@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViaCep</title>
+</head>
+<body>
+    <!-- Exercicio: Criar um propjeto que faça requisições à API ViaCEP usando HTML, CSS e Javascript -->
+
+    <h1>Digite o CEP desejado</h1>
+
+    <input type="text" id="cep" class="input" placeholder="Ex: 26290666"/>
+
+    <div class="botoes">
+        <button class="botaoBuscar" onclick="buscarCep()">Buscar</button>
+        <button class="botaoLimpar" onclick="limpar()">Limpar</button>
+    </div>
+
+
+    <div class="resultado">
+        <p id="resultadoCep"></p>
+        <p id="logradouro"></p>
+        <p id="bairro"></p>
+        <p id="cidade"></p>
+        <p id="estado"></p>
+    </div>
+    
+    <script>
+        
+        async function buscarCep(){
+            const cep = document.getElementById('cep').value.trim();
+
+            if(cep === ''){
+                alert("Digite um cep válido");
+                return;
+            }
+
+            
+
+            try{
+                const url = `https://viacep.com.br/ws/${cep}/json/`
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if(data.erro){
+                    alert("CEP não encontrado");
+                    return;
+                }
+
+                document.getElementById('resultadoCep').innerText = `CEP: ${data.cep}`;
+                document.getElementById('logradouro').innerText = `Logradouro: ${data.logradouro}`;
+                document.getElementById('bairro').innerText = `Bairro: ${data.bairro}`;
+                document.getElementById('cidade').innerText = `Cidade: ${data.localidade}`;
+                document.getElementById('estado').innerText = `Estado: ${data.estado}`;
+
+
+            } catch(erro) {
+                alert("Ocorreu um erro ao buscar o CEP");
+            }
+        }
+
+        function limpar(){
+            document.getElementById('cep').value = '';
+            document.getElementById('resultadoCep').innerText = '';
+            document.getElementById('logradouro').innerText = '';
+            document.getElementById('bairro').innerText = '';
+            document.getElementById('cidade').innerText = '';
+            document.getElementById('estado').innerText = '';
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .input{
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        border: 1px solid #555555;
+    }
+    .botoes{
+        display: flex;
+        gap: 24px;
+    }
+    .botaoBuscar{
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: rgb(53, 157, 255);
+        border: none;
+        border-radius: 8px;
+        color: aliceblue;
+        cursor: pointer;
+    }
+    .botaoLimpar{
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: rgb(255, 53, 53);
+        border: none;
+        border-radius: 8px;
+        color: aliceblue;
+        cursor: pointer;
+    }
+</style>

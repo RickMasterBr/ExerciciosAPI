@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poke API</title>
+</head>
+
+<body>
+    <!-- Exercico: Usar Poek API para listar um pokemon -->
+
+    <div class="form">
+
+        <h1>PokeAPI</h1>
+
+        <img id="imagem" src=""/>
+        
+        <input type="text" id="pokemon" class="input" placeholder="Digite o nome ou ID do pokemon"/>
+        <button class="botaoBuscar" onclick="buscarPokemon()">Buscar</button>
+        
+        <div class="resultado">
+            <p id="nome"></p>
+            <p id="ataque1"></p>
+            <p id="ataque2"></p>
+        </div>
+
+    </div>
+
+    <script>
+        async function buscarPokemon(){
+            const pokemon = document.getElementById('pokemon').value.trim().toLowerCase();
+
+            if (pokemon === ''){
+                alert("digite um nome ou ID válido");
+                return;
+            }
+
+            try {
+                const url = `https://pokeapi.co/api/v2/pokemon/${pokemon}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if(data.erro){
+                    alert("CEP não encontrado");
+                    return;
+                }
+
+                document.getElementById('nome').innerText = `Nome: ${data.name}`;
+                document.getElementById('imagem').src = data.sprites.front_default;
+                document.getElementById('ataque1').innerText = `Ataque 1: ${data.moves[0].move.name}`;
+                document.getElementById('ataque2').innerText = `Ataque 2: ${data.moves[1].move.name}`;
+
+            } catch (erro) {
+                alert("Ocorreu um erro ao buscar o pokemon");
+            }
+
+        }
+
+    </script>
+
+    
+</body>
+</html>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        min-height: 100vh;
+        background-image: url('https://images6.alphacoders.com/139/1395493.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+    }
+    .form{
+        display: flex ;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(255, 217, 0);
+        height: 600px;
+        width: 400px;
+        border-radius: 18px;
+        border: 3px solid rgb(0, 36, 155);
+    }
+    h1{
+        font-size: 40px;
+    }
+    .botaoBuscar{
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: rgb(53, 157, 255);
+        border: none;
+        border-radius: 8px;
+        color: aliceblue;
+        cursor: pointer;
+        width: 240px;
+    }
+    .input{
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        border: 1px solid #555555;
+        width: 240px;
+    }
+</style>
